@@ -154,9 +154,9 @@ public sealed class SomeDelegatingHandlerTests
         var services = new ServiceCollection();
 
         // Registering with ServiceCollection to set and preserve instance lifetime.
-        services.AddKeyedSingleton(typeof(TestDelegatingHandler), "A", new TestDelegatingHandler("A", _logger))
-                .AddKeyedSingleton(typeof(TestDelegatingHandler), "B", new TestDelegatingHandler("B", _logger))
-                .AddSingleton(sp => new DelegatingHandlerStub(responseMessage));
+        services.AddKeyedTransient(typeof(TestDelegatingHandler), "A", (sp,_) => new TestDelegatingHandler("A", _logger))
+                .AddKeyedTransient(typeof(TestDelegatingHandler), "B", (sp,_) => new TestDelegatingHandler("B", _logger))
+                .AddTransient(sp => new DelegatingHandlerStub(responseMessage));
 
         services.AddHttpClient("🚀")  // Could ConfigurePrimaryHttpMessageHandler
             .AddHttpMessageHandler(sp => sp.GetRequiredKeyedService<TestDelegatingHandler>("A"))
